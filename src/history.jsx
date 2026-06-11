@@ -63,7 +63,23 @@ function Histori({ gh }) {
           ))}
         </div>
         <div className="grow"></div>
-        <button className="btn-ghost"><Icon name="download" size={15} /> Ekspor CSV</button>
+        <button className="btn-ghost" onClick={() => {
+          fetch("http://13.216.83.228:8080/api/sensor/history")
+            .then(r => r.json())
+            .then(rows => {
+              const header = "id,device_id,temperature,humidity,ph,tds,recorded_at";
+              const csv = [header, ...rows.map(r =>
+                `${r.id},${r.device_id},${r.temperature},${r.humidity},${r.ph},${r.tds},${r.recorded_at}`
+              )].join("\n");
+              const blob = new Blob([csv], { type: "text/csv" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `greenhouse_data_${new Date().toISOString().slice(0,10)}.csv`;
+              a.click();
+              URL.revokeObjectURL(url);
+            });
+        }}><Icon name="download" size={15} /> Ekspor CSV</button>
       </div>
 
       <div className="stat-row">
@@ -102,7 +118,7 @@ function Histori({ gh }) {
               <span>{fmt(sensor, min)}</span>
             </div>
             <div style={{ flex: 1 }}>
-              <AreaChart data={data.slice(-50)} height={210} color={statHue}
+              <AreaChart data={data.slice(-50)} height={380} color={statHue}
                 fill={statHue + "26"} grid={true} stroke={2.6} />
               <div className="chart-axis">
                 {["−25m", "−20m", "−15m", "−10m", "−5m", "Now"].map((t, i) => <span key={i}>{t}</span>)}

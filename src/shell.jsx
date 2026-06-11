@@ -41,12 +41,6 @@ function TopBar({ page, setPage, lastUpdate }) {
             : React.createElement(Icon, { name: p.icon, size: 16 }),
           p.label))),
     React.createElement("div", { className: "spacer" }),
-    React.createElement("div", { className: "search" },
-      React.createElement("input", { placeholder: "Cari sensor, perangkat, kejadian…" }),
-      React.createElement("div", { className: "go" }, React.createElement(Icon, { name: "search", size: 17 }))),
-    React.createElement("button", { className: "icon-btn", title: "Notifikasi" },
-      React.createElement(Icon, { name: "bell", size: 19 }),
-      React.createElement("span", { className: "ping" })),
     React.createElement("div", { className: "avatar" }, "G6"));
 }
 

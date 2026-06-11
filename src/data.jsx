@@ -79,7 +79,7 @@ function seedSeries(s, n) {
 const HISTORY_LEN = 80;
 
 // ---- API config --------------------------------------------
-const API_BASE = "http://localhost:3000/api";
+const API_BASE = "http://13.216.83.228:8080/api";
 
 // ---- Hook --------------------------------------------------
 function useGreenhouse(intervalMs = 2000) {

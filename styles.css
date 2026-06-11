@@ -4,57 +4,60 @@
    ============================================================ */
 
 :root {
-  /* Ambient background (cool slate, like the reference) */
-  --bg-1: #c5cbd5;
-  --bg-2: #aab3c1;
-  --bg-3: #9aa6b6;
+  /* Background — clean white app */
+  --bg-1: #f0f4f0;
+  --bg-2: #e8ede8;
+  --bg-3: #dfe6df;
 
   /* Greens — leaf / lime family */
   --lime-0: #e8f5cf;
   --lime-1: #cfe9a0;
   --lime-2: #b6df72;
-  --green-1: #8cc63f;
-  --green-2: #6fa82e;
-  --green-3: #527f20;
-  --green-ink: #2f4a17;
+  --green-1: #4caf50;
+  --green-2: #388e3c;
+  --green-3: #2e7d32;
+  --green-ink: #1b5e20;
 
-  /* Glass surfaces */
-  --panel: rgba(255, 255, 255, 0.26);
-  --panel-brd: rgba(255, 255, 255, 0.55);
-  --card: rgba(255, 255, 255, 0.62);
-  --card-solid: rgba(255, 255, 255, 0.88);
-  --card-brd: rgba(255, 255, 255, 0.7);
-  --mini: rgba(245, 248, 242, 0.66);
-  --mini-brd: rgba(255, 255, 255, 0.55);
+  /* Surfaces — solid clean white */
+  --panel: #ffffff;
+  --panel-brd: #e2e8e2;
+  --card: #ffffff;
+  --card-solid: #ffffff;
+  --card-brd: #e8eee8;
+  --surface-2: #f7faf7;
+  --border: #e0e7e0;
+  --mini: #f4f8f4;
+  --mini-brd: #e0e8e0;
 
-  /* Dark glass card (status / connection) */
-  --dark-1: #3f5145;
-  --dark-2: #2c3a31;
+  /* Dark card (status / connection) */
+  --dark-1: #2e4a35;
+  --dark-2: #1e3326;
 
   /* Ink */
-  --ink: #1c2a20;
-  --ink-2: #5c6b60;
-  --ink-3: #8b988e;
-  --on-dark: #eef3ea;
-  --on-dark-2: rgba(238, 243, 234, 0.6);
+  --ink: #1a2e1a;
+  --ink-1: #1a2e1a;
+  --ink-2: #4a6b4a;
+  --ink-3: #7a977a;
+  --on-dark: #eef6ee;
+  --on-dark-2: rgba(238, 246, 238, 0.6);
 
   /* Status */
-  --ok: #5aa12b;
-  --ok-bg: rgba(140, 198, 63, 0.16);
-  --warn: #d8920f;
-  --warn-bg: rgba(216, 146, 15, 0.16);
-  --crit: #d8493b;
-  --crit-bg: rgba(216, 73, 59, 0.16);
+  --ok: #388e3c;
+  --ok-bg: rgba(76, 175, 80, 0.12);
+  --warn: #f57c00;
+  --warn-bg: rgba(245, 124, 0, 0.12);
+  --crit: #d32f2f;
+  --crit-bg: rgba(211, 47, 47, 0.12);
 
   /* Geometry */
-  --r-panel: 30px;
-  --r-card: 24px;
-  --r-mini: 16px;
+  --r-panel: 20px;
+  --r-card: 16px;
+  --r-mini: 12px;
   --r-pill: 999px;
 
-  --shadow-panel: 0 30px 80px -30px rgba(40, 55, 70, 0.45);
-  --shadow-card: 0 14px 34px -20px rgba(40, 55, 60, 0.45);
-  --shadow-float: 0 10px 26px -12px rgba(30, 45, 35, 0.4);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.08);
 
   --font-display: "Sora", system-ui, sans-serif;
   --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -73,10 +76,7 @@ html, body {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 700px at 18% 8%, #d3d8e0 0%, transparent 55%),
-    radial-gradient(1100px 800px at 92% 100%, #9fa9b8 0%, transparent 60%),
-    linear-gradient(150deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+  background: #f0f4f0;
   background-attachment: fixed;
 }
 
@@ -108,21 +108,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 26px;
+  padding: 20px;
 }
 
 .panel {
   position: relative;
   width: 100%;
   max-width: 1480px;
-  min-height: calc(100vh - 52px);
+  min-height: calc(100vh - 40px);
   background: var(--panel);
   border: 1px solid var(--panel-brd);
   border-radius: var(--r-panel);
-  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255,255,255,0.6);
-  backdrop-filter: blur(40px) saturate(140%);
-  -webkit-backdrop-filter: blur(40px) saturate(140%);
-  padding: 22px 30px 30px;
+  box-shadow: var(--shadow-panel);
+  padding: 20px 28px 28px;
   overflow: hidden;
 }
 
@@ -154,11 +152,11 @@ body {
 .nav-pills {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.4);
-  border: 1px solid rgba(255,255,255,0.5);
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
-  padding: 6px;
+  padding: 5px;
 }
 .nav-pill {
   display: flex; align-items: center; gap: 9px;
@@ -251,7 +249,11 @@ body {
   grid-template-columns: 64px 1fr;
   gap: 22px;
   margin-top: 18px;
-  align-items: stretch;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 20px;
 }
 .page { min-width: 0; }
 
@@ -307,17 +309,18 @@ body {
   background: var(--card);
   border: 1px solid var(--card-brd);
   border-radius: var(--r-card);
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255,255,255,0.5);
+  box-shadow: var(--shadow-card);
   padding: 20px;
 }
-.card.solid { background: var(--card-solid); }
+.card.solid { background: #ffffff; }
 .card.green {
-  background: linear-gradient(150deg, var(--lime-1) 0%, var(--green-1) 100%);
-  border-color: rgba(255,255,255,0.4);
+  background: linear-gradient(135deg, var(--green-1) 0%, var(--green-3) 100%);
+  border-color: var(--green-2);
+  color: #fff;
 }
 .card.dark {
   background: linear-gradient(160deg, var(--dark-1), var(--dark-2));
-  border-color: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.06);
   color: var(--on-dark);
 }
 

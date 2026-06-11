@@ -5,13 +5,27 @@
    ============================================================ */
 const LAYERS = [
   {
-    key: "application", n: 4, name: "Application Layer", id: "Lapis Aplikasi",
-    icon: "code", roleHw: false, role: "Software · Frontend",
-    desc: "Lapisan antarmuka yang menyajikan data monitoring kepada pengguna melalui dashboard web interaktif, real-time, dan responsif.",
+    key: "perception", n: 1, name: "Perception Layer", id: "Lapis Persepsi",
+    icon: "cpu", roleHw: true, role: "Hardware · Perception",
+    desc: "Lapisan paling bawah yang mengambil data fisik lingkungan & nutrisi greenhouse, serta mengendalikan aktuator secara otomatis.",
     nodes: [
-      { icon: "dashboard", label: "React.js", sub: "Dashboard / Frontend" },
+      { icon: "thermometer", label: "2× DHT22", sub: "Suhu & kelembapan" },
+      { icon: "flask", label: "Sensor pH", sub: "Keasaman nutrisi" },
+      { icon: "beaker", label: "Sensor TDS", sub: "Konsentrasi nutrisi" },
+      { icon: "cpu", label: "ESP32-WROOM-32D", sub: "Mikrokontroler pusat" },
+      { icon: "fan", label: "Kipas & Exhaust", sub: "Aktuator otomatis" },
     ],
-    note: "Sesuai revisi Gambar 3: hanya React.js (Frontend) yang berada di Application Layer.",
+    note: "Sebelumnya disebut Sensing Layer; diselaraskan menjadi Perception Layer sesuai Blueprint Juknis.",
+  },
+  {
+    key: "transport", n: 2, name: "Transport Layer", id: "Lapis Transport",
+    icon: "wifi", roleHw: true, role: "Hardware · Connectivity",
+    desc: "Lapisan komunikasi yang mengirim data sensor dari perangkat ke server melalui jaringan internet secara real-time.",
+    nodes: [
+      { icon: "wifi", label: "WiFi", sub: "Konektivitas ESP32" },
+      { icon: "signal", label: "MQTT", sub: "QoS 1 · Publish/Subscribe" },
+    ],
+    note: "Sebelumnya disebut Network Layer; diselaraskan menjadi Transport Layer sesuai Blueprint Juknis.",
   },
   {
     key: "processing", n: 3, name: "Processing Layer", id: "Lapis Pemrosesan",
@@ -26,35 +40,21 @@ const LAYERS = [
     justif: true,
   },
   {
-    key: "transport", n: 2, name: "Transport Layer", id: "Lapis Transport",
-    icon: "wifi", roleHw: true, role: "Hardware · Connectivity",
-    desc: "Lapisan komunikasi yang mengirim data sensor dari perangkat ke server melalui jaringan internet secara real-time.",
+    key: "application", n: 4, name: "Application Layer", id: "Lapis Aplikasi",
+    icon: "code", roleHw: false, role: "Software · Frontend",
+    desc: "Lapisan antarmuka yang menyajikan data monitoring kepada pengguna melalui dashboard web interaktif, real-time, dan responsif.",
     nodes: [
-      { icon: "wifi", label: "WiFi", sub: "Konektivitas ESP32" },
-      { icon: "signal", label: "MQTT", sub: "QoS 1 · Publish/Subscribe" },
+      { icon: "dashboard", label: "React.js", sub: "Dashboard / Frontend" },
     ],
-    note: "Sebelumnya disebut Network Layer; diselaraskan menjadi Transport Layer sesuai Blueprint Juknis.",
-  },
-  {
-    key: "perception", n: 1, name: "Perception Layer", id: "Lapis Persepsi",
-    icon: "cpu", roleHw: true, role: "Hardware · Perception",
-    desc: "Lapisan paling bawah yang mengambil data fisik lingkungan & nutrisi greenhouse, serta mengendalikan aktuator secara otomatis.",
-    nodes: [
-      { icon: "thermometer", label: "2× DHT22", sub: "Suhu & kelembapan" },
-      { icon: "flask", label: "Sensor pH", sub: "Keasaman nutrisi" },
-      { icon: "beaker", label: "Sensor TDS", sub: "Konsentrasi nutrisi" },
-      { icon: "cpu", label: "ESP32-WROOM-32D", sub: "Mikrokontroler pusat" },
-      { icon: "fan", label: "Kipas & Exhaust", sub: "Aktuator otomatis" },
-    ],
-    note: "Sebelumnya disebut Sensing Layer; diselaraskan menjadi Perception Layer sesuai Blueprint Juknis.",
+    note: "Sesuai revisi Gambar 3: hanya React.js (Frontend) yang berada di Application Layer.",
   },
 ];
 
 // connectors shown between bands (index i sits below LAYERS[i])
 const CONNECTORS = [
-  { label: "REST API · JSON / WebSocket", icon: "code" },     // app <- processing
-  { label: "MQTT Subscribe · QoS 1", icon: "broker" },        // processing <- transport
-  { label: "MQTT Publish · WiFi", icon: "wifi" },             // transport <- perception
+  { label: "MQTT Publish · WiFi", icon: "wifi" },             // perception -> transport
+  { label: "MQTT Subscribe · QoS 1", icon: "broker" },        // transport -> processing
+  { label: "REST API · JSON / WebSocket", icon: "code" },     // processing -> application
 ];
 
 const JUSTIF = [
